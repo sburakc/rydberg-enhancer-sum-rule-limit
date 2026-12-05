@@ -1,0 +1,35 @@
+{
+ "t=0 mm (blue)": {
+  "f0_MHz": 10.35,
+  "peak": 15856.423173803527,
+  "base": 100.75566750629723,
+  "line_thickness_px": 2.0,
+  "half_height_width_px": 6.0,
+  "FWHM_field_kHz": 19.35483870967742,
+  "Q_field = f0/FWHM_field": 534.75,
+  "Q_power = sqrt3*Q_field": 926.214169347457,
+  "uncertainty_px": "±2 px → FWHM ±6.5 kHz"
+ },
+ "t=2 mm (red)": {
+  "f0_MHz": 9.975806451612904,
+  "peak": 14093.198992443326,
+  "base": 113.35012594458438,
+  "line_thickness_px": 2.0,
+  "half_height_width_px": 5.0,
+  "FWHM_field_kHz": 16.129032258064516,
+  "Q_field = f0/FWHM_field": 618.5000000000001,
+  "Q_power = sqrt3*Q_field": 1071.2734244813507,
+  "uncertainty_px": "±2 px → FWHM ±6.5 kHz"
+ },
+ "t=6 mm (grey)": {
+  "f0_MHz": 9.653225806451612,
+  "peak": 16360.201511335013,
+  "base": 226.70025188916875,
+  "line_thickness_px": 4.0,
+  "half_height_width_px": null,
+  "FWHM_field_kHz": null,
+  "Q_field = f0/FWHM_field": null,
+  "Q_power = sqrt3*Q_field": null,
+  "uncertainty_px": "±2 px → FWHM ±6.5 kHz"
+ }
+}

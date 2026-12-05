@@ -1,0 +1,33 @@
+{
+ "A_sphere_empty_space": {
+  "N (X=4000, no tail)": 0.6665075315720428,
+  "N (with tail)": 0.6666666865151347,
+  "prediction 1-L0": 0.6666666666666666
+ },
+ "B_TEM_line (N raw, N with tail); prediction 1": {
+  "no glass (infinite line)": [
+   0.9997874595488057,
+   0.9999993694145398
+  ],
+  "touching glass er=4.6, t=0.25 l (nondispersive)": [
+   0.9997101916042017,
+   0.9999992042957309
+  ],
+  "touching glass er=20, t=0.5 l (nondispersive)": [
+   0.9996526683934976,
+   0.9999986516372026
+  ],
+  "touching Lorentz glass (static 4.6, w0=40, gam=2), t=0.25 l": [
+   0.9997874708458682,
+   0.9999993013711244
+  ],
+  "touching glass 0.25 l + short circuit on one side; infinite line on the other side": [
+   0.9997491438190554,
+   0.9999994522099654
+  ],
+  "glass 0.25 l on one side + empty line 0.6 l + short circuit": [
+   0.9997491318112064,
+   0.9999996700619875
+  ]
+ }
+}

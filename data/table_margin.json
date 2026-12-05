@@ -1,0 +1,149 @@
+{
+ "rows": [
+  {
+   "name": "Split ring",
+   "f_GHz": 1.307,
+   "lo": 11.38305593241723,
+   "hi": 11.38305593241723,
+   "kind": "S",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "K"
+  },
+  {
+   "name": "Split ring",
+   "f_GHz": 1.309,
+   "lo": 28.546188700074193,
+   "hi": 28.546188700074193,
+   "kind": "M",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "K"
+  },
+  {
+   "name": "Waveguide cavity",
+   "f_GHz": 10.2195,
+   "lo": 44.8200428837706,
+   "hi": 44.8200428837706,
+   "kind": "S",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "K"
+  },
+  {
+   "name": "Parallel plate",
+   "f_GHz": 8.0,
+   "lo": 23.093161685661034,
+   "hi": 23.093161685661034,
+   "kind": "S",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "K"
+  },
+  {
+   "name": "T-shaped",
+   "f_GHz": 8.0,
+   "lo": 12.565154273727035,
+   "hi": 12.565154273727035,
+   "kind": "S",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "K"
+  },
+  {
+   "name": "Wideband LC, size 3",
+   "f_GHz": 3.0,
+   "lo": 7.83391292084381,
+   "hi": 7.83391292084381,
+   "kind": "M",
+   "regime": "GHz",
+   "shape": "IB",
+   "group": "K"
+  },
+  {
+   "name": "Wideband LC, size 4",
+   "f_GHz": 2.05,
+   "lo": 2.8595446685075663,
+   "hi": 3.5222824041526533,
+   "kind": "M",
+   "regime": "GHz",
+   "shape": "IB",
+   "group": "K"
+  },
+  {
+   "name": "Fabry--P\\'erot cavity",
+   "f_GHz": 8.57,
+   "lo": 44.3236617240985,
+   "hi": 44.3236617240985,
+   "kind": "M",
+   "regime": "GHz",
+   "shape": "L",
+   "group": "G"
+  },
+  {
+   "name": "Cascaded cavity",
+   "f_GHz": 2.8945,
+   "lo": 0.7621656101964868,
+   "hi": 0.7621656101964868,
+   "kind": "M",
+   "regime": "GHz",
+   "shape": "IB",
+   "group": "G"
+  },
+  {
+   "name": "PCB tunable",
+   "f_GHz": 0.2505,
+   "lo": 0.38372256625102663,
+   "hi": 0.6646269807574926,
+   "kind": "M",
+   "regime": "VHF",
+   "shape": "L",
+   "group": "G"
+  },
+  {
+   "name": "Field-enhanced feed",
+   "f_GHz": 0.09397,
+   "lo": 19.886903188194225,
+   "hi": 19.886903188194225,
+   "kind": "M",
+   "regime": "VHF",
+   "shape": "L",
+   "group": "G"
+  },
+  {
+   "name": "Helical",
+   "f_GHz": 0.01035,
+   "lo": 0.023089596014458955,
+   "hi": 0.03999235342328276,
+   "kind": "S",
+   "regime": "HF",
+   "shape": "L",
+   "group": "G"
+  },
+  {
+   "name": "Square spiral",
+   "f_GHz": 0.01554,
+   "lo": 3.386169527832783e-06,
+   "hi": 5.865017665247896e-06,
+   "kind": "M",
+   "regime": "HF",
+   "shape": "L",
+   "group": "G"
+  },
+  {
+   "name": "Multilayer split ring",
+   "f_GHz": 0.02051,
+   "lo": 0.0007189210550058093,
+   "hi": 0.0007189210550058093,
+   "kind": "M",
+   "regime": "HF",
+   "shape": "L",
+   "group": "G"
+  }
+ ],
+ "fem": {
+  "f_GHz": 1.9999434904739544,
+  "ratio": 15.255082721731652,
+  "ratio_dir_averaged": 18.789955491651934
+ }
+}

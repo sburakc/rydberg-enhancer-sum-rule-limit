@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or the data, please cite the article below."
+title: "Sum-Rule Limit on the Field Enhancement and Bandwidth of Resonator-Enhanced Rydberg-Atom Receivers: code and data"
+type: software
+authors:
+  - family-names: "Celik"
+    given-names: "Suleyman Burak"
+    affiliation: "Secretariat of Defence Industries (SSB)"
+    orcid: "https://orcid.org/0000-0001-9081-1146"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/sburakc/rydberg-enhancer-sum-rule-limit"
+keywords:
+  - Rydberg-atom receiver
+  - field enhancement
+  - sum rule
+  - bandwidth limit
+  - finite element method
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Celik"
+      given-names: "Suleyman Burak"
+      affiliation: "Secretariat of Defence Industries (SSB)"
+      orcid: "https://orcid.org/0000-0001-9081-1146"
+  title: "Sum-Rule Limit on the Field Enhancement and Bandwidth of Resonator-Enhanced Rydberg-Atom Receivers"
+  journal: "Physical Review Applied"
+  status: submitted

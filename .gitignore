@@ -1,0 +1,7 @@
+# outputs of the scripts (they are recreated by running the scripts); the leading slash keeps data/ complete in the repository
+/results/
+/numbers/out/
+/figures/out/
+__pycache__/
+*.pyc
+/.venv/

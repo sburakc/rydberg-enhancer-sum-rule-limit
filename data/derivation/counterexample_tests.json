@@ -1,0 +1,264 @@
+{
+ "T1_lossy_circuit": [
+  {
+   "R_r": 2.0,
+   "R_loss": 0.0,
+   "eta": 1.0,
+   "Q_L": 79.57747154594766,
+   "int ReZ / [pi/(2Cp)]": 0.9999946923566881,
+   "int R_rad / [pi/(2Cp)]": 0.9999946923566881,
+   "R_rad_peak*FBW*w0*Cp (= G2FBW/bound)": 1.0000892800804537
+  },
+  {
+   "R_r": 2.0,
+   "R_loss": 2.0,
+   "eta": 0.5,
+   "Q_L": 39.78873577297383,
+   "int ReZ / [pi/(2Cp)]": 0.9999893847617746,
+   "int R_rad / [pi/(2Cp)]": 0.4999946923808873,
+   "R_rad_peak*FBW*w0*Cp (= G2FBW/bound)": 0.5002228459320095
+  },
+  {
+   "R_r": 0.5,
+   "R_loss": 4.5,
+   "eta": 0.1,
+   "Q_L": 31.830988618379067,
+   "int ReZ / [pi/(2Cp)]": 0.9999867309975812,
+   "int R_rad / [pi/(2Cp)]": 0.09999867309975813,
+   "R_rad_peak*FBW*w0*Cp (= G2FBW/bound)": 0.10007351127113269
+  },
+  {
+   "R_r": 2.0,
+   "R_loss": 18.0,
+   "eta": 0.1,
+   "Q_L": 7.957747154594767,
+   "int ReZ / [pi/(2Cp)]": 0.9999469315503692,
+   "int R_rad / [pi/(2Cp)]": 0.09999469315503691,
+   "R_rad_peak*FBW*w0*Cp (= G2FBW/bound)": 0.10119833538582651
+  }
+ ],
+ "T2_concentric_sphere": [
+  {
+   "case": "empty space (check)",
+   "N(X/2)": 0.666030342606045,
+   "N(X)": 0.6663483023334035,
+   "N_outer": 0.666666262060762,
+   "pred": 0.6666666666666666
+  },
+  {
+   "case": "(a) glass shell V_p-TOUCHING, eps=4.6, r2=1.25b",
+   "N(X/2)": 0.8091047897114736,
+   "N(X)": 0.8093941819501936,
+   "N_outer": 0.8096835741889137,
+   "L_0": 0.19031633541144918,
+   "prediction 1-L_0": 0.8096836645885508,
+   "N_outer/pred": 0.999999888351907
+  },
+  {
+   "case": "(a) glass shell touching, eps=4.6, r2=2b",
+   "N(X/2)": 0.8823799331624466,
+   "N(X)": 0.882669306861712,
+   "N_outer": 0.8829586805609774,
+   "L_0": 0.11704119850187267,
+   "prediction 1-L_0": 0.8829588014981273,
+   "N_outer/pred": 0.9999998630319447
+  },
+  {
+   "case": "(a) high-eps shell touching, eps=20, r2=1.5b",
+   "N(X/2)": 0.950969602182485,
+   "N(X)": 0.9513162981895344,
+   "N_outer": 0.9516629941965838,
+   "L_0": 0.048336742383464304,
+   "prediction 1-L_0": 0.9516632576165357,
+   "N_outer/pred": 0.99999972320046
+  },
+  {
+   "case": "(b) glass shell detached, r1=1.5b, r2=1.8b",
+   "N(X/2)": 0.7040343525845972,
+   "N(X)": 0.704246594938465,
+   "N_outer": 0.7044588372923327,
+   "L_0": 0.2955412088949296,
+   "prediction 1-L_0": 0.7044587911050704,
+   "N_outer/pred": 1.0000000655641792
+  },
+  {
+   "case": "(c) V_p dielectric-filled eps=2.0",
+   "N(X/2)": 0.24987571589154528,
+   "N(X)": 0.24993784729207216,
+   "N_outer": 0.24999997869259905,
+   "L_0": 0.25,
+   "closed form L_0 = 1/(eps+2)": 0.25,
+   "prediction 1/eps - L_0": 0.25,
+   "N_outer/pred": 0.9999999147703962,
+   "N_outer (compared with the vacuum bound 1)": 0.24999997869259905
+  },
+  {
+   "case": "(c) V_p dielectric-filled eps=4.6",
+   "N(X/2)": 0.06584879478768312,
+   "N(X)": 0.06586247380648458,
+   "N_outer": 0.06587615282528604,
+   "L_0": 0.15151515151515152,
+   "closed form L_0 = 1/(eps+2)": 0.15151515151515152,
+   "prediction 1/eps - L_0": 0.06587615283267459,
+   "N_outer/pred": 0.9999999998878418,
+   "N_outer (compared with the vacuum bound 1)": 0.06587615282528604
+  },
+  {
+   "case": "(d) Lorentz shell (static 4.6, xT=6), gamma=0.02",
+   "N(X/2)": 0.6989081664954095,
+   "N(X)": 0.6991203239673954,
+   "N_outer": 0.6993324814393813,
+   "L_0(static)": 0.19031633541144918,
+   "upper bound 1-L_0": 0.8096836645885508,
+   "N_outer/(1-L_0)": 0.8637107453498576
+  },
+  {
+   "case": "(d) Lorentz shell (static 4.6, xT=6), gamma=0.5",
+   "N(X/2)": 0.6390495369280141,
+   "N(X)": 0.6392616948615353,
+   "N_outer": 0.6394738527950564,
+   "L_0(static)": 0.19031633541144918,
+   "upper bound 1-L_0": 0.8096836645885508,
+   "N_outer/(1-L_0)": 0.7897823319925958
+  },
+  {
+   "case": "(d) Lorentz shell (static 4.6, xT=6), gamma=3.0",
+   "N(X/2)": 0.495430542672944,
+   "N(X)": 0.49564269615183243,
+   "N_outer": 0.49585484963072085,
+   "L_0(static)": 0.19031633541144918,
+   "upper bound 1-L_0": 0.8096836645885508,
+   "N_outer/(1-L_0)": 0.6124056484240603
+  }
+ ],
+ "T3_pec_plane_touching_sphere": [
+  {
+   "h/b": 1.0,
+   "polarization": "vertical",
+   "N(X/2)": 0.7496816356768364,
+   "N(X)": 0.7498408649067658,
+   "N_outer": 0.7500000941366952,
+   "prediction 1-L_0": 0.75,
+   "N_outer/pred": 1.0000001255155937
+  },
+  {
+   "h/b": 1.0,
+   "polarization": "horizontal",
+   "N(X/2)": 0.7080149689635966,
+   "N(X)": 0.7081741982359241,
+   "N_outer": 0.7083334275082516,
+   "prediction 1-L_0": 0.7083333333333333,
+   "N_outer/pred": 1.0000001329528259
+  },
+  {
+   "h/b": 1.5,
+   "polarization": "vertical",
+   "N(X/2)": 0.6910396603580736,
+   "N(X)": 0.6911988895967177,
+   "N_outer": 0.6913581188353618,
+   "prediction 1-L_0": 0.691358024691358,
+   "N_outer/pred": 1.000000136172577
+  },
+  {
+   "h/b": 1.5,
+   "polarization": "horizontal",
+   "N(X/2)": 0.6786939813465731,
+   "N(X)": 0.6788532105839193,
+   "N_outer": 0.6790124398212656,
+   "prediction 1-L_0": 0.6790123456790123,
+   "N_outer/pred": 1.000000138645864
+  },
+  {
+   "h/b": 5.0,
+   "polarization": "vertical",
+   "N(X/2)": 0.6670149689999805,
+   "N(X)": 0.6671741982386199,
+   "N_outer": 0.6673334274772593,
+   "prediction 1-L_0": 0.6673333333333333,
+   "N_outer/pred": 1.0000001410748143
+  },
+  {
+   "h/b": 5.0,
+   "polarization": "horizontal",
+   "N(X/2)": 0.666681635666861,
+   "N(X)": 0.6668408649054473,
+   "N_outer": 0.6670000941440335,
+   "prediction 1-L_0": 0.6669999999999999,
+   "N_outer/pred": 1.0000001411454775
+  }
+ ],
+ "T4_parallel_plate_TEM": [
+  {
+   "s/l": 0.0,
+   "N(X/2)": 0.9995222118322143,
+   "N(X)": 0.9997613318733658,
+   "N_outer": 1.0000004519145174,
+   "pred": 1.0
+  },
+  {
+   "s/l": 0.3,
+   "N(X/2)": 0.9996814158542207,
+   "N(X)": 0.9998408873406077,
+   "N_outer": 1.0000003588269948,
+   "pred": 1.0
+  },
+  {
+   "s/l": 2.0,
+   "N(X/2)": 0.9996815613514142,
+   "N(X)": 0.999840865008188,
+   "N_outer": 1.000000168664962,
+   "pred": 1.0
+  },
+  {
+   "s/l": "none (infinite line on both sides)",
+   "N(X/2)": 0.9996812237252849,
+   "N(X)": 0.9998405539282418,
+   "N_outer": 0.9999998841311987,
+   "pred": 1.0
+  }
+ ],
+ "T5_butterworth": [
+  {
+   "n": 1,
+   "field/(peak*band)": 1.5707963267948966,
+   "closed form (π/2n)/sin(π/2n)": 1.5707963267948966,
+   "peak*band / single-Lorentzian bound = (π/2)/area": 1.0,
+   "closed form n sin(π/2n)": 1.0
+  },
+  {
+   "n": 2,
+   "field/(peak*band)": 1.1107207345395917,
+   "closed form (π/2n)/sin(π/2n)": 1.1107207345395915,
+   "peak*band / single-Lorentzian bound = (π/2)/area": 1.4142135623730947,
+   "closed form n sin(π/2n)": 1.414213562373095
+  },
+  {
+   "n": 3,
+   "field/(peak*band)": 1.0471975511965976,
+   "closed form (π/2n)/sin(π/2n)": 1.0471975511965979,
+   "peak*band / single-Lorentzian bound = (π/2)/area": 1.5,
+   "closed form n sin(π/2n)": 1.4999999999999998
+  },
+  {
+   "n": 5,
+   "field/(peak*band)": 1.0166407384630542,
+   "closed form (π/2n)/sin(π/2n)": 1.016640738463052,
+   "peak*band / single-Lorentzian bound = (π/2)/area": 1.5450849718747335,
+   "closed form n sin(π/2n)": 1.545084971874737
+  },
+  {
+   "n": 50,
+   "field/(peak*band)": 1.0001645123493126,
+   "closed form (π/2n)/sin(π/2n)": 1.0001645123493128,
+   "peak*band / single-Lorentzian bound = (π/2)/area": 1.5705379539064148,
+   "closed form n sin(π/2n)": 1.5705379539064146
+  }
+ ],
+ "T6_meansq_mean": {
+  "S_sq (free space)": 0.6666666666666666,
+  "N_sq(x2) = 4 x2^3/(27 pi)": "x2 = k2·b",
+  "x2 = k2 b where N_sq = 1": 2.7679052229660424,
+  "corresponding diameter 2b/lambda": 0.8810515964898408,
+  "comment": "even without a structure the ω²-weighted integral of the mean-square average grows without limit; the all-frequency rule holds only for the coherent average"
+ }
+}

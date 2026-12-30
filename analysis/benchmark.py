@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""Benchmark: position of the published Rydberg-receiver enhancers relative to the bound, quantum quantities and the sensitivity × band form.
+"""Position of the published enhancers relative to the limit (input of Table IV and Fig. 6) and the sensitivity–band relation.
 
-Inputs (data/):
-  published/published_rows_scan.json      (Holloway, Sandidge, Nan, Gao, Wu 2026; literature scan)
-  published/published_rows_fulltext.json  (Wang 2026, Wu 2025, Yang 2024, Zhou 2025; read from the full texts)
-  mao2024_fig3c.json  (digitized Fig. 3c of Mao 2024), arc_quantum.json (ARC 3.10.2)
-  derivation/regime.json  (HF regime: Chu share)
-  fem/analysis.json   (NGSolve split-ring check, if present)
-Bound forms: single Lorentzian G²·FBW ≤ D·λ³/(2π²V_p) (L_0 = 0 is taken, so the ratio is conservative);
-2nd-order Butterworth in-band: peak×band ≤ [(4/π)·sin(π/4)]·D·λ³/(4π V_p).
-Sensitivity form: bare-cell sensitivity S0, with the enhancer S = S0/G ⇒ S²/FBW ≥ S0²·2π²·V_p/(D·λ³)  (single Lorentzian)
-  ⇒ for a given FBW the best reachable S_min = S0·√(2π² V_p FBW/(D λ³)).
-Output: results/benchmark.json, results/benchmark_table.md, results/benchmark_quicklook.png
+Input:
+  data/published/published_rows_scan.json      (section D: Holloway, Sandidge, Nan, Gao, Wu 2026; numbers read in the papers)
+  data/published/published_rows_fulltext.json  (Wang 2026, Wu 2025, Yang 2024, Zhou 2025; numbers read in the papers)
+  data/mao2024_fig3c.json                      (digitized Fig. 3c of Mao 2024)
+  data/fem/analysis.json                       (split-ring check, if present)
+Forms of the limit: single Lorentzian G²·FBW <= D·λ³/(2π²V_p), Eq. (13) (L_0 = 0 is used -> the ratio is conservative);
+second-order Butterworth, in-band form: peak×band <= [(4/π)·sin(π/4)]·D·λ³/(4π V_p).
+Sensitivity: S0 of the bare cell, S = S0/G with the enhancer => S²/FBW >= S0²·2π²·V_p/(D·λ³)  (single Lorentzian)
+  => the best S_min that can be reached for a given FBW = S0·√(2π² V_p FBW/(D λ³)).
+Output: results/benchmark.json, results/benchmark_table.md
+The two Holloway rows of the article are recomputed in numbers/make_numbers_3.py from the digitized curve and the FEM model.
 """
 import json, math, pathlib
 import numpy as np
-import matplotlib; matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 K = pathlib.Path(__file__).resolve().parent.parent
 TAR = K / "data" / "published"
@@ -29,13 +27,11 @@ bound_B2 = lambda f, Vp, D=1.5: (4 / math.pi) * math.sin(math.pi / 4) * D * lam_
 scan = {r["name"]: r for r in json.load(open(TAR / "published_rows_scan.json"))["D_published"]}
 extra = {r["name"]: r for r in json.load(open(TAR / "published_rows_fulltext.json"))["rows"]}
 mao = json.load(open(K / "data" / "mao2024_fig3c.json"))
-arc = json.load(open(K / "data" / "arc_quantum.json"))
-regimes = json.load(open(K / "data" / "derivation" / "regime.json"))
 
 S = []
 def share_source(regime_name, name):
     if "Zhou" in name:
-        return "ξ (filling factor) 62–66 dB + Chu/η 8–11 dB [computed, analysis/regimes.py]"
+        return "fill factor of the cell and radiation efficiency"
     if regime_name in ("HF", "VHF"):
         return "ξ = V_p/V_eff (field in a volume much larger than the cell) + η_rad ≤ Q_L/Q_Chu; raising Q does not close the margin"
     return "ξ = V_p/V_eff (concentrating the field on the probe volume; fringe, glass, field outside the cell); η ≈ 1; Q only trades G against band"
@@ -61,8 +57,7 @@ def add(name, source, f, G, Qlo, Qhi, Vp, regime_name, atom, D=1.5, note="", S0=
         r["S_min_bound (same FBW, single Lorentzian)"] = S0 * math.sqrt(2 * math.pi**2 * Vp * FBW / (D * lam_mm(f)**3))
     S.append(r)
 
-q = arc["off_resonance"]; rz = arc["resonant_Wu2025"]
-at_44 = "Cs 44D5/2, AC Stark: α(mj=1/2) ≈ %.0f MHz·cm²/V² [ARC]" % q["Wang 2026 Size 4"]["alfa_mj_MHzcm2V2"]
+at_44 = "Cs 44D5/2, AC Stark"
 # --- GHz regime ---
 # Holloway Fig. 2(a) inset [source: holloway2022, p. 2]: "Num.: Quality factor = 1.307 GHz/FWHM ≅ 135",
 # "Meas.: Quality factor = 1.309 GHz/FWHM ≅ 32"; the FWHM is of the plotted E-field curve → power Q = √3·Q_field (Lorentzian assumption).
@@ -93,14 +88,14 @@ add("Gao cascaded cavity (measured) — in-band minimum", "AWPL 2026, 10.1109/LA
      math.pi * 1.25**2 * 5, "GHz (wide band)", "Cs 62D5/2 (paper)", shape="IB",
      note="3rd-order Chebyshev cavity; D unknown (waveguide aperture), D = 1.5 overestimates the ratio; peak G = 30.9")
 add("Wu FP cavity (simulated, with cell)", "TAP 2025, 10.1109/TAP.2024.3480459 [source]", 8.57e9, 27.5, 435.0, 435.0, 5000.0, "GHz",
-     "Cs 44D5/2→45P3/2 resonant: d = %.0f ea0, Ω/2π = %.2f MHz/(V/m) [ARC]" % (rz["d (mj=0.5->0.5, pi)_ea0"], rz["Omega/2pi per V/m (mj=0.5)_MHz"]),
+     "Cs 44D5/2-45P3/2, resonant",
      note="D unknown (open FP); D = 1.5 gives >100 % → the bound needs D ≥ 2.3–4.0", S0=56e-9, Sres=5e-9)
 # --- HF/VHF regime ---
 add("Yang PETR (measured)", "TAP 2024, 10.1109/TAP.2024.3385918 [source]", 250.5e6, 56.23, 96.38, math.sqrt(3) * 96.38, math.pi * 100 * 84, "VHF",
-     "Cs 70S1/2 AC Stark heterodyne: α = %.1f MHz·cm²/V² [ARC; paper 591.5]" % q["Yang 2024 PETR"]["alfa_mj_MHzcm2V2"],
+     "Cs 70S1/2, AC Stark, heterodyne",
      note="feed is not a plane wave (PPWG); V_p cell", S0=97.44e-6, Sres=1.73e-6)
 add("Zhou square spiral (measured)", "TAP 2025, 10.1109/TAP.2025.3596373 [source]", 15.54e6, 3981.07, 778.0, math.sqrt(3) * 778, math.pi * 0.25 * 2, "HF",
-     "Cs 72D5/2 AC Stark: α(mj=1/2) = %.0f MHz·cm²/V² [ARC]" % q["Zhou 2025 helix"]["alfa_mj_MHzcm2V2"],
+     "Cs 72D5/2, AC Stark",
      note="Chu share 8–11 dB, filling factor 62–66 dB", S0=10.39e-6, Sres=2.60e-9)
 # Wan 2026 AWPL [source]: MSRR 20.51 MHz; G = 944 = sensitivity ratio (the authors' definition E_MSRR/E_air, p. 22);
 # FWHM 25 kHz from the AC-Stark shift versus frequency curve (shift ∝ E², i.e. a power curve → Q = 820); cell 20 mm × Ø10 mm; monopole antenna feed.
@@ -110,7 +105,7 @@ add("Wan MSRR (measured)", "AWPL 2026, 10.1109/LAWP.2025.3614240 [source]", 20.5
 b = mao["t=0 mm (blue)"]
 add("Mao spiral (simulated, Fig. 3c)", "TAP 2024, 10.1109/TAP.2024.3439862 [source + digitized]", b["f0_MHz"] * 1e6, b["peak"],
      b["Q_field = f0/FWHM_field"], b["Q_power = sqrt3*Q_field"], math.pi * 25 * 20, "HF",
-     "Cs 64D5/2 AC Stark: α(mj=1/2) = %.0f MHz·cm²/V² [ARC; paper 5559 ≈ mj=3/2]" % q["Mao 2024 helix"]["alfa_mj_MHzcm2V2"],
+     "Cs 64D5/2, AC Stark",
      note="measured G = 8633 (with the same Q the ratio is ≈ 0.3 times)")
 add("Nan RAFEF1 (measured), V_p = envelope", "arXiv:2610.35315 [source]", 93.97e6, 365.59, 313.23, 313.23, 1.15e6, "VHF",
      "Rb/Cs AC Stark", note="V_p = feed envelope; with the atom volume (1 cm³ assumed) %0.017")
@@ -126,7 +121,7 @@ if p.exists():
 out = {"rows": S, "fem": fem, "description": __doc__}
 (K / "results").mkdir(exist_ok=True)
 (K / "results" / "benchmark.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float))
-row = ["| Design | f | G | Q_power | V_p (mm³) | Shape | % of bound | Remaining margin: +dB in the same band / band × at the same gain | Source of margin | Regime | Atom (ARC) | Note |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+row = ["| Design | f | G | Q_power | V_p (mm³) | Shape | % of the limit | Remaining margin: +dB in the same band / band × at the same gain | Source of margin | Regime | Atom | Note |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in S:
     fs = f"{r['f_Hz']/1e9:.3g} GHz" if r["f_Hz"] > 1e9 else f"{r['f_Hz']/1e6:.4g} MHz"
     q1, q2 = r["Q_power_range"]; o1, o2 = r["ratio_%_range"]
@@ -138,41 +133,3 @@ for r in S:
         row.append(f"| {r['design']} | {r['S0_bare']:.3g} V/cm/√Hz | {r['S_enhancer']:.3g} | {r['S0/S']:.3g} | {r['S_min_bound (same FBW, single Lorentzian)']:.3g} |")
 (K / "results" / "benchmark_table.md").write_text("\n".join(row) + "\n")
 print("\n".join(row)); print(json.dumps(fem, indent=1))
-
-# --- figure ---
-fig, ax = plt.subplots(figsize=(7.6, 4.2))
-clr = {"GHz": "#1f6fb4", "GHz (wide band)": "#6aa6d8", "VHF": "#c0504d", "HF": "#8b2f2f"}
-label = []
-for r in S:
-    if "single Lorentzian" in r["design"] and "Wang" in r["design"]:
-        continue
-    o1, o2 = r["ratio_%_range"]; f = r["f_Hz"] / 1e9; n = len(label) + 1
-    isopen = "Wu FP" in r["design"]
-    ax.plot([f, f], [o1, o2], "-", color=clr[r["regime"]], lw=2.5, alpha=0.7)
-    ax.plot(f, math.sqrt(o1 * o2), "o", mfc="white" if isopen else clr[r["regime"]], mec=clr[r["regime"]], ms=6)
-    ax.annotate(str(n), (f, math.sqrt(o1 * o2)), fontsize=7, xytext=(4, 2), textcoords="offset points")
-    label.append(f"{n}: {r['design'].replace(' — in-band B2', ' (in-band)')}".replace("Wu FP cavity (simulated, with cell)", "Wu FP (simulated F = centre field)"))
-    if isopen and "S0/S" in r:   # the same row with the SNR ratio (close to the volume average)
-        g2 = r["S0/S"]**2; fbw = 1 / np.array(r["Q_power_range"])
-        oo = 100 * g2 * fbw / bound_L(r["f_Hz"], r["V_p_mm3"])
-        ax.plot([f, f], [oo.min(), oo.max()], "-", color=clr[r["regime"]], lw=2.5, alpha=0.7)
-        ax.plot(f, math.sqrt(oo.min() * oo.max()), "s", color=clr[r["regime"]], ms=5)
-        n += 1; ax.annotate(str(n), (f, math.sqrt(oo.min() * oo.max())), fontsize=7, xytext=(4, -9), textcoords="offset points")
-        label.append(f"{n}: Wu FP, measured SNR ratio (S0/S = 11.2)")
-for name, v in fem.items():
-    ax.plot(v["f0_GHz"], v["rho_%"], "*", color="k", ms=11)
-    ax.annotate("FEM", (v["f0_GHz"], v["rho_%"]), fontsize=7, xytext=(-18, -11), textcoords="offset points")
-    label.append("★: FEM split ring (this work, NGSolve)")
-    break
-ax.axhline(100, color="0.3", lw=1, ls="--"); ax.text(0.012, 130, "bound (L₀ = 0)", fontsize=7, color="0.3")
-ax.set_xscale("log"); ax.set_yscale("log"); ax.set_ylim(1e-8, 1e3); ax.set_xlim(8e-3, 30)
-ax.set_xlabel("frequency (GHz)"); ax.set_ylabel("G²·FBW / [D λ³/(2π² V_p)]  (%)")
-ax.grid(True, which="both", lw=0.3, alpha=0.5)
-ax2 = ax.twinx(); ax2.set_yscale("log"); ax2.set_ylim(ax.get_ylim())
-tick = [1e2, 1e0, 1e-2, 1e-4, 1e-6, 1e-8]
-ax2.set_yticks(tick); ax2.set_yticklabels([f"{10*math.log10(100/t):.0f}" for t in tick], fontsize=7)
-ax2.set_ylabel("remaining margin: + dB in the same band", fontsize=8)
-ax.set_title("Rydberg enhancers relative to the bound (D = 1.5; bar: uncertainty of the Q definition)", fontsize=8)
-fig.text(0.715, 0.95, "\n".join(label), fontsize=6, va="top", family="DejaVu Sans")
-fig.subplots_adjust(left=0.1, right=0.64, bottom=0.13, top=0.92)
-fig.savefig(K / "results" / "benchmark_quicklook.png", dpi=200)

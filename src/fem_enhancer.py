@@ -33,15 +33,15 @@ def mesh_lgr(ng, occ, a):
     box = Box(Pnt(0.5 * a.Ri, -a.g / 2, -a.t), Pnt(1.5 * a.Ro, a.g / 2, a.t))
     ring = ann - box
     ring.faces.name = "metal"; ring.faces.maxh = a.hmetal
-    prob = ann * box
-    prob.faces.name = "gapif"
-    prob.faces.Min(Y).name = "metal"; prob.faces.Max(Y).name = "metal"
-    prob.mat("gap0"); prob.maxh = a.hgap
+    probe = ann * box
+    probe.faces.name = "gapif"
+    probe.faces.Min(Y).name = "metal"; probe.faces.Max(Y).name = "metal"
+    probe.mat("gap0"); probe.maxh = a.hgap
     inner = Sphere(Pnt(0, 0, 0), a.Rd); inner.faces.name = "mid"
     outer = Sphere(Pnt(0, 0, 0), a.Rp); outer.faces.name = "outer"
     pml = outer - inner; pml.mat("pml")
-    air = inner - ring - prob; air.mat("air")
-    return OCCGeometry(Glue([air, pml, prob])), 1
+    air = inner - ring - probe; air.mat("air")
+    return OCCGeometry(Glue([air, pml, probe])), 1
 
 
 def mesh_folded(ng, occ, a):
@@ -103,14 +103,14 @@ def mesh_keyhole(ng, occ, a):
         c2 = Cylinder(Pnt(xb2 + shift, 0, -a.t), Z, r=Rb2, h=2 * a.t); notch = notch + c2
     metal = block - notch
     metal.faces.name = "metal"; metal.faces.maxh = a.hmetal
-    prob = Box(Pnt(xb1 + shift, -a.g / 2, -a.t / 2), Pnt((xb2 if a.nholes == 2 else xe) + shift, a.g / 2, a.t / 2)) - c1
+    probe = Box(Pnt(xb1 + shift, -a.g / 2, -a.t / 2), Pnt((xb2 if a.nholes == 2 else xe) + shift, a.g / 2, a.t / 2)) - c1
     if a.nholes == 2:
-        prob = prob - c2
+        probe = probe - c2
     a._hole = [(xb1 + shift, Rb1)] + ([(xb2 + shift, Rb2)] if a.nholes == 2 else [])   # hole axes (for the electric energy share)
     inner = Sphere(Pnt(0, 0, 0), a.Rd); inner.faces.name = "mid"
     outer = Sphere(Pnt(0, 0, 0), a.Rp); outer.faces.name = "outer"
     pml = outer - inner; pml.mat("pml")
-    air = inner - metal - prob; air.mat("air")
+    air = inner - metal - probe; air.mat("air")
     if a.glass > 0:
         # Glass. The whole slot is the 'cell' region; the vapour (V_p) is the box inside the glass.
         # --closedcell 0: only two glass plates attached to the two slot faces (cell longer than the slot; end walls outside the slot),
@@ -121,15 +121,15 @@ def mesh_keyhole(ng, occ, a):
             vapor = Box(Pnt(-Lg / 2 + e, -yp, -a.t / 2 + e), Pnt(Lg / 2 - e, yp, a.t / 2 - e))
         else:
             vapor = Box(Pnt(xb1 + shift, -yp, -a.t / 2), Pnt(xb2 + shift, yp, a.t / 2)) - c1 - c2
-        glass = prob - vapor
+        glass = probe - vapor
         glass.faces.name = "gapif"; glass.faces.Min(Y).name = "metal"; glass.faces.Max(Y).name = "metal"
         glass.mat("glass"); glass.maxh = a.hglass if a.hglass > 0 else a.hgap
         vapor.faces.name = "gapif"; vapor.mat("gap0"); vapor.maxh = a.hgap
         return OCCGeometry(Glue([air, pml, vapor, glass])), 1
-    prob.faces.name = "gapif"
-    prob.faces.Min(Y).name = "metal"; prob.faces.Max(Y).name = "metal"
-    prob.mat("gap0"); prob.maxh = a.hgap
-    return OCCGeometry(Glue([air, pml, prob])), 1
+    probe.faces.name = "gapif"
+    probe.faces.Min(Y).name = "metal"; probe.faces.Max(Y).name = "metal"
+    probe.mat("gap0"); probe.maxh = a.hgap
+    return OCCGeometry(Glue([air, pml, probe])), 1
 
 
 def build(a):
@@ -209,7 +209,7 @@ def sweep(a, K=None, freqs=None, full=True, extra=None):
     if a.dry:
         return
     gfu = ng.GridFunction(fes)
-    route = FOLDER / (f"{a.name}_sweep.json" if full else f"{a.name}_on.json")
+    route = FOLDER / (f"{a.name}_sweep.json" if full else f"{a.name}_pre.json")
     for f in (np.linspace(a.f1, a.f2, a.n) if freqs is None else freqs):
         t0 = time.time(); w = 2 * math.pi * f; k = w / c0
         A, inv = factor(ng, fes, epsr, k, a.solver)
@@ -229,7 +229,7 @@ def sweep(a, K=None, freqs=None, full=True, extra=None):
 
 def auto(a):
     """Finds the resonance itself: (A) coarse sweep (Z only) → (B) 9 points around the largest |Z| → pole fit →
-    (C) full sweep with a.n points in f0·(1 ± 2/Q) (energy + receive). The first two stages go to <name>_on.json, the last one to <name>_sweep.json."""
+    (C) full sweep with a.n points in f0·(1 ± wide/Q) (energy + receive). The first two stages go to <name>_pre.json, the last one to <name>_sweep.json."""
     import sys
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "analysis"))
     from split_ring_analysis import pole_fit
@@ -250,7 +250,7 @@ def auto(a):
         j = int(np.argmax(np.abs(Z))); f0 = f[j]; Q = max(f0 / (f[1] - f[0]) / 2, 5.0)
         print(f"PRE (fallback): f0 {f0/1e9:.5f} GHz, Q {Q:.1f}", flush=True)
     half = min(a.wide / Q, 0.2)
-    sweep(a, K, np.linspace(f0 * (1 - half), f0 * (1 + half), a.n), full=True, extra={"on": {"f0_Hz": f0, "Q": Q}})
+    sweep(a, K, np.linspace(f0 * (1 - half), f0 * (1 + half), a.n), full=True, extra={"pre": {"f0_Hz": f0, "Q": Q}})
 
 
 def dirs(nt, nphi):

@@ -1,9 +1,13 @@
 # Versions of the tested environment (Python 3.13.13, macOS arm64). Install: python -m pip install -r requirements.txt
+# quick test, numbers, tables, analysis
 numpy==2.5.4
 scipy==1.18.1
+# figures
 matplotlib==3.11.2
-# needed only for the full-wave solvers (src/fem_split_ring.py, src/fem_enhancer.py)
+Pillow==12.3.0
+# full-wave solvers in src/, analysis/beam_field.py and analysis/beam_depolarization.py
 ngsolve==6.2.2608
 netgen-mesher==6.2.2608
-# The two ARC scripts (analysis/arc_quantum.py, analysis/arc_stark_dc.py) were run in a separate environment:
-#   ARC-Alkali-Rydberg-Calculator==3.10.2 with numpy==2.5.5, scipy==1.18.1, sympy==1.14.0, lmfit==1.3.4, matplotlib==3.11.2
+# only to render the 3-D views of Figs. 1(b) and 4(a) again (python figures/scenes.py --render)
+pyvista==0.49.3
+vtk==9.7.2

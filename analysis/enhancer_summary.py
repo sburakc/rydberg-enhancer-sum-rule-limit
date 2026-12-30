@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""G2 summary: family tables, fringe-law fit and copper efficiency from analysis.json (analysis/enhancer_analysis.py).
+"""G2 summary: family tables, fringing-field fit and copper efficiency from analysis.json (analysis/enhancer_analysis.py).
 Output: results/enhancer/g2_summary.json and g2_summary.md.
- - Two rings, one slot family: 1 − ρ ≈ a·g/Lg + b·g/t (least squares, only the rows with g/λ0 ≈ 1/49).
+ - Two holes and one slot: 1 − ρ ≈ a·g/Lg + b·g/t (least squares, only the rows with g/λ0 ≈ 1/49).
  - Copper efficiency: δ = sqrt(2/(ω μ0 σ)), σ = 5.8e7 S/m (IACS annealed copper, 5.8001e7 S/m; rounded) → Q_loss = Λ/δ, η = 1/(1 + Q/Q_loss).
 Usage: python analysis/enhancer_summary.py
 """
@@ -42,12 +42,12 @@ def main():
                 out["keyhole"].append(r)
             elif o["family"] == "folded":
                 r.update({"L/lam0": P["L"] * 1e3 / lam, "w/lam0": P["w"] * 1e3 / lam, "slices": P["slices"]}); out["plate"].append(r)
-    # fringe law: two rings, g/λ0 0.019–0.022, coarse mesh (names starting with k1…k9, without mesh refinement)
+    # fringing-field fit: two holes, g/λ0 0.019–0.022, coarse mesh (names starting with k1…k9, without mesh refinement)
     sel = [r for r in out["keyhole"] if r["nholes"] == 2 and 0.019 < r["g/lam0"] < 0.022 and "_mesh" not in r["file"] and "fine" not in r["file"]]
     if len(sel) >= 3:
         A = np.array([[r["g/Lg"], r["g/t"]] for r in sel]); y = np.array([1 - r["rho"] for r in sel])
         (a, b), *_ = np.linalg.lstsq(A, y, rcond=None)
-        out["fringe_law"] = {"a (g/Lg)": a, "b (g/t)": b, "n": len(sel), "en_large_residual": float(np.max(np.abs(A @ [a, b] - y))),
+        out["fringe_fit"] = {"a (g/Lg)": a, "b (g/t)": b, "n": len(sel), "largest_residual": float(np.max(np.abs(A @ [a, b] - y))),
                                "rows": [{"file": r["file"], "rho": r["rho"], "model": float(1 - (a * r["g/Lg"] + b * r["g/t"]))} for r in sel]}
     R.mkdir(parents=True, exist_ok=True)
     (R / "g2_summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
@@ -59,9 +59,9 @@ def main():
     L += ["", "## Short-circuited quarter-wave plates (k: V_p slice)", "", "| file | k | g/λ | V_p/λ³ | Q | ρ (pole) | ξ (energy) | uniformity | η_Cu |", "|" + "---|" * 9]
     for r in out["plate"]:
         L.append(f"| {r['file'].replace('_sweep.json','')} | {r['k']} | {r['g/lam0']:.4f} | {r['Vp/lam3']:.2e} | {r['Q']:.1f} | {r['rho']:.4f} | {r['xi_energy']:.4f} | {r['uniformity']:.3f} | {r['eta_Cu']:.4f} |")
-    if "fringe_law" in out:
-        y = out["fringe_law"]
-        L += ["", f"Fringe law (n = {y['n']}): 1 − ρ ≈ {y['a (g/Lg)']:.3f}·g/Lg + {y['b (g/t)']:.3f}·g/t, largest residual {y['en_large_residual']:.4f}"]
+    if "fringe_fit" in out:
+        y = out["fringe_fit"]
+        L += ["", f"Fringing-field fit (n = {y['n']}): 1 − ρ ≈ {y['a (g/Lg)']:.3f}·g/Lg + {y['b (g/t)']:.3f}·g/t, largest residual {y['largest_residual']:.4f}"]
     (R / "g2_summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

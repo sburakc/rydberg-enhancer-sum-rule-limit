@@ -191,7 +191,7 @@
     7.83391292084381
    ],
    "regime": "GHz (wide band)",
-   "atom": "Cs 44D5/2, AC Stark: α(mj=1/2) ≈ -607 MHz·cm²/V² [ARC]",
+   "atom": "Cs 44D5/2, AC Stark",
    "note": "2nd-order LC; the single-Lorentzian form does not hold over a wide band (counterexample T5)",
    "remaining_share_factor_range": [
     12.76501296484015,
@@ -220,7 +220,7 @@
     3.5222824041526533
    ],
    "regime": "GHz (wide band)",
-   "atom": "Cs 44D5/2, AC Stark: α(mj=1/2) ≈ -607 MHz·cm²/V² [ARC]",
+   "atom": "Cs 44D5/2, AC Stark",
    "note": "2nd-order LC; the single-Lorentzian form does not hold over a wide band (counterexample T5)",
    "remaining_share_factor_range": [
     28.39068209922729,
@@ -278,7 +278,7 @@
     267.2175476630221
    ],
    "regime": "GHz",
-   "atom": "Cs 44D5/2→45P3/2 resonant: d = 1255 ea0, Ω/2π = 16.06 MHz/(V/m) [ARC]",
+   "atom": "Cs 44D5/2-45P3/2, resonant",
    "note": "D unknown (open FP); D = 1.5 gives >100 % → the bound needs D ≥ 2.3–4.0",
    "remaining_share_factor_range": [
     0.374226920629128,
@@ -311,7 +311,7 @@
     0.6646269807574926
    ],
    "regime": "VHF",
-   "atom": "Cs 70S1/2 AC Stark heterodyne: α = 592.8 MHz·cm²/V² [ARC; paper 591.5]",
+   "atom": "Cs 70S1/2, AC Stark, heterodyne",
    "note": "feed is not a plane wave (PPWG); V_p cell",
    "remaining_share_factor_range": [
     150.4603377461857,
@@ -344,7 +344,7 @@
     5.865017665247896e-06
    ],
    "regime": "HF",
-   "atom": "Cs 72D5/2 AC Stark: α(mj=1/2) = -21242 MHz·cm²/V² [ARC]",
+   "atom": "Cs 72D5/2, AC Stark",
    "note": "Chu share 8–11 dB, filling factor 62–66 dB",
    "remaining_share_factor_range": [
     17050247.025261655,
@@ -410,7 +410,7 @@
     0.03999235342328276
    ],
    "regime": "HF",
-   "atom": "Cs 64D5/2 AC Stark: α(mj=1/2) = -9007 MHz·cm²/V² [ARC; paper 5559 ≈ mj=3/2]",
+   "atom": "Cs 64D5/2, AC Stark",
    "note": "measured G = 8633 (with the same Q the ratio is ≈ 0.3 times)",
    "remaining_share_factor_range": [
     2500.4780024218826,
@@ -482,5 +482,5 @@
    "V_p_mm3": 32.0558630668639
   }
  },
- "description": "Benchmark: position of the published Rydberg-receiver enhancers relative to the bound, quantum quantities and the sensitivity × band form.\n\nInputs (data/):\n  published/published_rows_scan.json      (Holloway, Sandidge, Nan, Gao, Wu 2026; literature scan)\n  published/published_rows_fulltext.json  (Wang 2026, Wu 2025, Yang 2024, Zhou 2025; read from the full texts)\n  mao2024_fig3c.json  (digitized Fig. 3c of Mao 2024), arc_quantum.json (ARC 3.10.2)\n  derivation/regime.json  (HF regime: Chu share)\n  fem/analysis.json   (NGSolve split-ring check, if present)\nBound forms: single Lorentzian G²·FBW ≤ D·λ³/(2π²V_p) (L_0 = 0 is taken, so the ratio is conservative);\n2nd-order Butterworth in-band: peak×band ≤ [(4/π)·sin(π/4)]·D·λ³/(4π V_p).\nSensitivity form: bare-cell sensitivity S0, with the enhancer S = S0/G ⇒ S²/FBW ≥ S0²·2π²·V_p/(D·λ³)  (single Lorentzian)\n  ⇒ for a given FBW the best reachable S_min = S0·√(2π² V_p FBW/(D λ³)).\nOutput: results/benchmark.json, results/benchmark_table.md, results/benchmark_quicklook.png\n"
+ "description": "Position of the published enhancers relative to the limit (written by analysis/benchmark.py). Inputs (data/): published/published_rows_scan.json, published/published_rows_fulltext.json (numbers read in the papers), mao2024_fig3c.json (digitized Fig. 3c of Mao 2024), fem/analysis.json. Single Lorentzian: G²·FBW <= D·λ³/(2π²V_p), Eq. (13) with L_0 = 0; in-band form: G²_min·B·(1 + B²/12) <= D·λ³/(4π V_p), Eq. (14).\n"
 }

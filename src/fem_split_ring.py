@@ -41,20 +41,20 @@ def mesh_build(Ri, Ro, t, g, Rd, Rp, hmax, hgap, hring, glass=0.0, er=1.0):
     parts = []
     if glass > 0:   # two glass walls in the slot (attached to the PEC faces), vacuum in the middle = probe volume
         slit = ann * box
-        prob = ann * Box(Pnt(0.5 * Ri, -g / 2 + glass, -t), Pnt(1.5 * Ro, g / 2 - glass, t))
-        glasses = slit - prob
-        prob.faces.name = "gapif"; glasses.faces.name = "gapif"
+        probe = ann * Box(Pnt(0.5 * Ri, -g / 2 + glass, -t), Pnt(1.5 * Ro, g / 2 - glass, t))
+        glasses = slit - probe
+        probe.faces.name = "gapif"; glasses.faces.name = "gapif"
         glasses.faces.Min(Y).name = "metal"; glasses.faces.Max(Y).name = "metal"
-        prob.mat("gap"); glasses.mat("glass"); prob.maxh = hgap; glasses.maxh = hgap
-        vacuum = prob + glasses
-        parts = [prob, glasses]
+        probe.mat("gap"); glasses.mat("glass"); probe.maxh = hgap; glasses.maxh = hgap
+        vacuum = probe + glasses
+        parts = [probe, glasses]
     else:
-        prob = ann * box
-        prob.faces.name = "gapif"
-        prob.faces.Min(Y).name = "metal"; prob.faces.Max(Y).name = "metal"
-        prob.mat("gap"); prob.maxh = hgap
-        vacuum = prob
-        parts = [prob]
+        probe = ann * box
+        probe.faces.name = "gapif"
+        probe.faces.Min(Y).name = "metal"; probe.faces.Max(Y).name = "metal"
+        probe.mat("gap"); probe.maxh = hgap
+        vacuum = probe
+        parts = [probe]
     inner = Sphere(Pnt(0, 0, 0), Rd); inner.faces.name = "mid"
     outer = Sphere(Pnt(0, 0, 0), Rp); outer.faces.name = "outer"
     pml = outer - inner; pml.mat("pml")

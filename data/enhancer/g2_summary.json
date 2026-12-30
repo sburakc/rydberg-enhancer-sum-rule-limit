@@ -1306,11 +1306,11 @@
   }
  ],
  "sigma_Cu_S_m": 58000000.0,
- "fringe_law": {
+ "fringe_fit": {
   "a (g/Lg)": 1.1585701131331032,
   "b (g/t)": 1.3214727992029556,
   "n": 7,
-  "en_large_residual": 0.013761900663328719,
+  "largest_residual": 0.013761900663328719,
   "rows": [
    {
     "file": "k1_2h_Rb4.5_Lg12_t40_sweep.json",

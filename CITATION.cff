@@ -1,29 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this software or the data, please cite the article below."
-title: "Sum-Rule Limit on the Field Enhancement and Bandwidth of Resonator-Enhanced Rydberg-Atom Receivers: code and data"
-type: software
+message: "If you use this software or the data, please cite the article below and this record."
+title: "Code and data for 'Sum-rule limit on the noise temperature of Rydberg-atom receivers with passive field enhancers'"
+type: dataset
 authors:
   - family-names: "Celik"
     given-names: "Suleyman Burak"
     affiliation: "Secretariat of Defence Industries (SSB)"
     orcid: "https://orcid.org/0000-0001-9081-1146"
-version: "1.0.0"
-doi: "10.5281/zenodo.24864829"
+version: "2.0.0"
+doi: "10.5281/zenodo.24864828"
 license: MIT
 repository-code: "https://github.com/sburakc/rydberg-enhancer-sum-rule-limit"
 keywords:
   - Rydberg-atom receiver
+  - noise temperature
   - field enhancement
   - sum rule
   - bandwidth limit
   - finite element method
 preferred-citation:
-  type: article
+  type: unpublished
   authors:
     - family-names: "Celik"
       given-names: "Suleyman Burak"
       affiliation: "Secretariat of Defence Industries (SSB)"
       orcid: "https://orcid.org/0000-0001-9081-1146"
-  title: "Sum-Rule Limit on the Field Enhancement and Bandwidth of Resonator-Enhanced Rydberg-Atom Receivers"
-  journal: "Physical Review Applied"
-  status: submitted
+  title: "Sum-rule limit on the noise temperature of Rydberg-atom receivers with passive field enhancers"
+  year: 2026
+  month: 12
+  notes: "manuscript, December 2026"

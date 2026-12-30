@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
-"""Produces the numbers of the bound, benchmark, split-ring and atomic parts of the article (numbers_1.tex) and the body of Table II from the json files (no number is typed by hand).
+"""Produces the numbers of the limit, benchmark and split-ring parts of the article (numbers/out/numbers_1.tex) and a base version of Table IV from the json files (no number is typed by hand).
 
-Inputs (data/, outputs of the analysis scripts):
-  benchmark.json          analysis/benchmark.py        (position of the published designs relative to the bound)
-  fem/analysis.json       analysis/split_ring_analysis.py (NGSolve SRR: ρ, ρ_mode, Q, f0)
-  fem/g2_coarse_dir.json  src/fem_split_ring.py --mod dir (reciprocity check)
-  arc_quantum.json        analysis/arc_quantum.py (ARC 3.10.2)
-  derivation/regime.json  analysis/regimes.py (HF/VHF: decomposition into Chu and filling factor)
-  arc_stark_dc.json       analysis/arc_stark_dc.py (ARC Stark map, DC polarizability)
-Output (numbers/out/):
-  numbers_1.tex     \newcommand macros
-  table_margin.tex  body of Table II (remaining margin)
-Rounding: percent and dB to two significant digits (integer if ≥ 10), Q and G to three significant digits.
-Wu FP row: the centre field F of the simulation (= 27.5) lies above the bound (D = 1.5); the table uses the measured SNR ratio (S0/S) as G,
-  because the bound concerns the coherent average over V_p. The raw row is also mentioned in the text.
+Input:
+  data/benchmark.json          analysis/benchmark.py       (position of the published designs relative to the limit)
+  data/fem/analysis.json       analysis/split_ring_analysis.py (split ring: ρ, ρ_mode, Q, f0)
+  data/fem/g2_coarse_dir.json  src/fem_split_ring.py --mod dir (reciprocity check)
+Output:
+  numbers/out/numbers_1.tex     \newcommand macros
+  numbers/out/base/table_margin.tex, numbers/out/table_margin.json   base version of Table IV (completed by make_numbers_3.py)
+Rounding: percentages and dB with two significant digits (integer if >= 10), Q and G with three significant digits.
+Wu FP row: the simulated field at the center, F (= 27.5), exceeds the limit (D = 1.5); the table uses the measured SNR ratio (S0/S) as G,
+  because the limit applies to the coherent average over V_p. The simulated row is quoted separately in the text.
 """
-import json, math, math, pathlib
+import json, math, pathlib
 
 K = pathlib.Path(__file__).resolve().parent.parent
 OUT = K / "numbers" / "out"
-OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "base").mkdir(parents=True, exist_ok=True)
 benchmark = json.loads((K / "data/benchmark.json").read_text())
 analysis = json.loads((K / "data/fem/analysis.json").read_text())
 dir_ = json.loads((K / "data/fem/g2_coarse_dir.json").read_text())
-arc = json.loads((K / "data/arc_quantum.json").read_text())
 
 m = {}
 
@@ -64,21 +60,6 @@ m["femGlassF"] = f"{gc[F0]:.2f}"; m["femGlassQ"] = f"{gc[Q]:.1f}"; m["femGlassRh
 m["femRecip"] = f"{dir_['ratio S_receive/S_transmit']:.4f}"; m["femRecipDiff"] = f"{100*abs(dir_['ratio S_receive/S_transmit']-1):.1f}"
 m["femDirCount"] = str(len(dir_["dirs"])) if isinstance(dir_.get("dirs"), list) else "72"
 m["femDcan"] = f"{dir_['D_partial_canonical = G2/S']:.2f}"
-
-# ---------------- ARC ----------------
-rz = arc["resonant_Wu2025"]; rd = arc["off_resonance"]; dg = arc["validation"]
-m["arcD"] = f"{rz['d (mj=0.5->0.5, pi)_ea0']:.0f}"; m["arcOmega"] = f"{rz['Omega/2pi per V/m (mj=0.5)_MHz']:.2f}"
-m["arcAT"] = f"{rz['Delta_AT (coupling sweep) per V/m, mj=1/2_MHz']:.2f}"
-m["arcWuE"] = f"{rz['Wu 12.5 MHz AT -> E (with ARC d)_V/m']:.2f}"; m["arcWuEpaper"] = f"{rz['Wu 12.5 MHz AT -> E of the paper_V/m']}"
-m["arcWuDreq"] = f"{[v for kk, v in rz.items() if kk.endswith('required d_ea0')][0]:.0f}"
-m["arcWuFactor"] = f"{rz['Wu 12.5 MHz AT -> E (with ARC d)_V/m']/rz['Wu 12.5 MHz AT -> E of the paper_V/m']:.0f}"
-ya = dg["Yang 70S1/2 @250.5 MHz"]; m["arcYang"] = f"{ya['ARC']:.1f}"; m["arcYangPaper"] = f"{ya['paper']:.1f}"
-mao = [v for kk, v in dg.items() if kk.startswith("Mao")][0]
-m["arcMaoPaper"] = f"{mao['paper']:.2f}"; m["arcMaoHalf"] = f"{mao['ARC']:.0f}"
-m["arcWangFour"] = f"{rd['Wang 2026 Size 4']['alfa_mj_MHzcm2V2']:.0f}"; m["arcWangThree"] = f"{rd['Wang 2026 Size 3']['alfa_mj_MHzcm2V2']:.0f}"
-dc = json.loads((K / "data/arc_stark_dc.json").read_text())
-m["arcMaoDChalf"] = f"{dc['64D5/2 mj=0.5']['alfa_DC_MHzcm2V2']:.0f}"; m["arcMaoDCthreehalf"] = f"{dc['64D5/2 mj=1.5']['alfa_DC_MHzcm2V2']:.0f}"
-m["arcZhou"] = f"{rd['Zhou 2025 helix']['alfa_mj_MHzcm2V2']:.0f}"
 
 # ---------------- Benchmark ----------------
 S = {s["design"]: s for s in benchmark["rows"]}
@@ -127,17 +108,17 @@ for _no, (name, an, bib, kind, group) in enumerate(ROWS, 1):
     Qtxt = range_(*s["Q_power_range"], lambda q: g(q, 3))
     ratio_txt = range_(lo, hi, lambda x: pct(x) if x >= 0.01 else g(x, 2))
     db_txt = range_(dblo, dbhi, lambda x: f"{x:.0f}" if x >= 10 else f"{x:.1f}")
-    regimes = "GHz" if s["f_Hz"] >= 1e9 else "VHF" if s["f_Hz"] >= 30e6 else "HF"
+    regime = "GHz" if s["f_Hz"] >= 1e9 else "VHF" if s["f_Hz"] >= 30e6 else "HF"
     shape = "B2" if "Butterworth" in s["shape"] else "IB" if "in-band minimum" in s["shape"] else "L"
     # no band-factor column (the spiral is outside the narrow-band approximation by a factor 10^7; at a fixed band the dB margin suffices)
     if group == "G" and not any("Indicative" in x for x in rows):
         rows.append("\\midrule\\multicolumn{9}{l}{\\textit{Indicative rows (definitions differ, see text)}}\\\\")
     rows.append(f"{_no}.\\ {name}~\\cite{{{bib}}} & {kind} & ${f_txt}$ & ${g(G,3)}$ & ${Qtxt}$ & ${g(s['V_p_mm3'],3)}$ & {shape} & ${ratio_txt}$ & $+{db_txt}$ \\\\")
-    gh.append((regimes if group == "K" else "indicative", lo, hi, dblo, dbhi))
-    fig.append({"name": name, "f_GHz": fGHz, "lo": lo, "hi": hi, "kind": kind, "regime": regimes, "shape": shape, "group": group})
+    gh.append((regime if group == "K" else "indicative", lo, hi, dblo, dbhi))
+    fig.append({"name": name, "f_GHz": fGHz, "lo": lo, "hi": hi, "kind": kind, "regime": regime, "shape": shape, "group": group})
     assert hi < 100, f"{name}: row exceeds the bound ({hi:.1f}%) — the sentence 'all rows lie below the bound' of the text must be corrected"
 
-(OUT / "table_margin.tex").write_text("\n".join(rows) + "\n")
+(OUT / "base" / "table_margin.tex").write_text("\n".join(rows) + "\n")
 # the star in the same form as the table rule = canonical direction G² and D = 1.5 → ρ·D_can/1.5
 _Dk = dir_["D_partial_canonical = G2/S"]
 fem_s = {"f_GHz": gi[F0], "ratio": 100 * gi[R] * _Dk / 1.5, "ratio_dir_averaged": 100 * gi[R]}
@@ -166,10 +147,6 @@ for kk in ("Wu FP cavity (simulated, with cell)", "Yang PETR (measured)", "Zhou 
     m[f"sbare{name}"] = g(s["S0_bare"] * meas, 3)
     _ql, _qh = s["Q_power_range"]; _sm = s["S_min_bound (same FBW, single Lorentzian)"] * meas   # analysis/benchmark.py FBW = 1/Q_lo
     m[f"smin{name}"] = range_(_sm * math.sqrt(min(_ql, _qh) / max(_ql, _qh)), _sm, lambda x: g(x, 2))
-rj = json.loads((K / "data/derivation/regime.json").read_text())["Zhou 2025 (15.54 MHz)"]
-ch = [-rj[k]["eta_upper_dB"] for k in ("Q_power = Q", "Q_power = sqrt3 Q")]; xi = [-rj[k]["remaining_dB"] for k in ("Q_power = Q", "Q_power = sqrt3 Q")]
-m["zhouChuLo"] = f"{min(ch):.0f}"; m["zhouChuHi"] = f"{max(ch):.0f}"; m["zhouXiLo"] = f"{min(xi):.0f}"; m["zhouXiHi"] = f"{max(xi):.0f}"
-m["zhouka"] = f"{rj['ka']:.3f}"
 ga = S["Gao cascaded cavity (measured) — in-band minimum"]; m["gaoRatio"] = g(ga["ratio_%_range"][0], 2)
 na = S["Nan RAFEF1 (measured), V_p = envelope"]; m["nanRatio"] = g(na["ratio_%_range"][0], 2)
 wa = S["Wan MSRR (measured)"]; m["wanRatio"] = g(wa["ratio_%_range"][0], 2); m["wanG"] = g(wa["G"], 3)
